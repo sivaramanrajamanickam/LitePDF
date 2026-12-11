@@ -19,6 +19,8 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Phones only: drops emulator (x86) native libraries to keep the APK small.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         if (withQpdf) {
             externalNativeBuild { cmake { arguments += listOf("-DANDROID_STL=c++_shared") } }
         }
