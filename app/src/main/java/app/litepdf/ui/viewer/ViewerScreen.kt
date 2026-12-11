@@ -15,6 +15,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -577,7 +578,7 @@ private fun FastScrollbar(listState: androidx.compose.foundation.lazy.LazyListSt
                 .fillMaxHeight()
                 .onSizeChanged { trackHeight = it.height.toFloat() }
                 .pointerInput(pageCount) {
-                    androidx.compose.foundation.gestures.detectVerticalDragGestures(
+                    detectVerticalDragGestures(
                         onDragStart = { o -> dragging = true; dragPage = ((o.y / trackHeight) * (pageCount - 1)).roundToInt().coerceIn(0, pageCount - 1) },
                         onDragEnd = { dragging = false },
                         onDragCancel = { dragging = false },
